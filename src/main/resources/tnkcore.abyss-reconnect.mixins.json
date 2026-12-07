@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "nl.townsandkingdoms.core.compat.abyssreconnect.mixin",
+  "plugin": "nl.townsandkingdoms.core.compat.abyssreconnect.AbyssReconnectMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "server": ["ArenaSessionMixin"]
+}
