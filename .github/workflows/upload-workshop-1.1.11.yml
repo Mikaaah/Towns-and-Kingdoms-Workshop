@@ -1,0 +1,27 @@
+name: Publish Workshop 1.1.11 beta to CurseForge
+on:
+  push:
+    branches: ['publish/workshop-1.1.11']
+    paths:
+      - 'release/1.1.11/**'
+      - '.github/workflows/upload-workshop-1.1.11.yml'
+      - '.github/scripts/upload_workshop_1_1_11.py'
+permissions:
+  contents: read
+concurrency:
+  group: curseforge-workshop-1.1.11
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload the tested Workshop 1.1.11 bundle
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.curseforge_token }}
+        run: python3 .github/scripts/upload_workshop_1_1_11.py
+      - name: Save the upload receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: workshop-1.1.11-curseforge-receipt
+          path: curseforge-upload-result.json
