@@ -1,0 +1,29 @@
+name: Publish Workshop 1.1.13 release to CurseForge
+on:
+  push:
+    branches: ['publish/workshop-1.1.13']
+    paths:
+      - 'release/1.1.13/**'
+      - '.github/workflows/upload-workshop-1.1.13.yml'
+      - '.github/scripts/upload_workshop_1_1_13.py'
+permissions:
+  contents: read
+concurrency:
+  group: curseforge-workshop-1.1.13
+  cancel-in-progress: false
+jobs:
+  upload:
+    if: github.repository == 'Mikaaah/Towns-and-Kingdoms-Workshop' && github.ref == 'refs/heads/publish/workshop-1.1.13'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload the Workshop 1.1.13 bundle
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.curseforge_token }}
+        run: python3 .github/scripts/upload_workshop_1_1_13.py
+      - name: Save the upload receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: workshop-1.1.13-curseforge-receipt
+          path: curseforge-upload-result.json
