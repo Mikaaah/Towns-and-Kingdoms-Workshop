@@ -1,0 +1,59 @@
+name: Publish Workshop 1.1.16 release to CurseForge
+on:
+  push:
+    branches: ['publish/workshop-1.1.16']
+    paths:
+      - 'release/1.1.16/**'
+      - '.github/workflows/upload-workshop-1.1.16.yml'
+      - '.github/scripts/upload_workshop_1_1_16.py'
+permissions:
+  contents: read
+concurrency:
+  group: curseforge-workshop-1.1.16
+  cancel-in-progress: false
+jobs:
+  upload:
+    if: github.repository == 'Mikaaah/Towns-and-Kingdoms-Workshop' && github.ref == 'refs/heads/publish/workshop-1.1.16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload the Workshop 1.1.16 bundle
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.curseforge_token }}
+        run: python3 .github/scripts/upload_workshop_1_1_16.py
+      - name: Save the upload receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: workshop-1.1.16-curseforge-receipt
+          path: curseforge-upload-result.json
+      - name: Check public file listing
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, time, urllib.request
+          from pathlib import Path
+          receipt = json.loads(Path("curseforge-upload-result.json").read_text())
+          jar = (Path("release/1.1.16") / receipt["filename"]).read_bytes()
+          for delay in (0, 10, 20, 30, 45):
+              time.sleep(delay)
+              request = urllib.request.Request(
+                  "https://www.curseforge.com/api/v1/mods/1789377/files?pageSize=50&index=0",
+                  headers={"Accept": "application/json", "User-Agent": "Workshop-Release/1.1.16"})
+              try:
+                  with urllib.request.urlopen(request, timeout=12) as response:
+                      data = json.load(response)
+              except (OSError, ValueError):
+                  continue
+              files = data["data"] if isinstance(data, dict) else data
+              row = next((f for f in files if int(f["id"]) == receipt["file_id"]), None)
+              if row:
+                  assert row["fileName"] == receipt["filename"]
+                  assert row.get("fileLength",len(jar)) == len(jar)
+                  hashes = {h["value"].lower() for h in row.get("hashes", []) if h.get("algo") == 1}
+                  assert not hashes or hashlib.sha1(jar).hexdigest() in hashes
+                  print("PUBLIC_FILE", json.dumps({key: row.get(key) for key in ("id","fileName","fileLength","fileStatus","isAvailable","releaseType","datePublished")}), flush=True)
+                  break
+          else:
+              print("File not yet visible on the public listing.")
+          PY

@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="tnkcore"
-version="1.1.15"
+version="1.1.16"
 displayName="Towns and Kingdoms - Workshop"
 authors="Towns & Kingdoms"
 description='''Workshop construction tools, customizable quest projections, area title cards TNK-aware Discord Rich Presence and community challenge events.'''
