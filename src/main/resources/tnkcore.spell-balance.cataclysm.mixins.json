@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "nl.townsandkingdoms.core.compat.spellbalance.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AnimationBossMixin",
+    "InternalBossMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "plugin": "nl.townsandkingdoms.core.compat.spellbalance.SpellBalanceMixinPlugin"
+}

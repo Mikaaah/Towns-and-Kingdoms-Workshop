@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8.7",
+  "package": "nl.townsandkingdoms.core.compat.arsjar.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["MobJarRendererMixin", "HealthBarMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

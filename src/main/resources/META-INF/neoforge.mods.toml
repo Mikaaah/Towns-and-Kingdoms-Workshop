@@ -3,14 +3,14 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="tnkcore"
-version="0.6.1"
+version="1.1.15"
 displayName="Towns and Kingdoms - Workshop"
 authors="Towns & Kingdoms"
-description='''Workshop tools, construction utilities, Quest Projector and the optional TNK3 encounter.'''
+description='''Workshop construction tools, customizable quest projections, area title cards TNK-aware Discord Rich Presence and community challenge events.'''
 [[dependencies.tnkcore]]
 modId="neoforge"
 type="required"
-versionRange="[21.1.219,)"
+versionRange="[21.1.267,21.2)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.tnkcore]]
@@ -56,7 +56,80 @@ ordering="AFTER"
 side="BOTH"
 
 [[mixins]]
-config="tnkcore.mixins.json"
-requiredMods=["twilightforest","deeperdarker","kubejs"]
+config="tnkcore.ponder.mixins.json"
+requiredMods=["create_enchantment_industry","apotheosis"]
+
+[[dependencies.tnkcore]]
+modId="ponder"
+type="optional"
+versionRange="[1.0.82,)"
+ordering="AFTER"
+side="CLIENT"
 
 
+
+[[dependencies.tnkcore]]
+modId="waystones"
+type="required"
+versionRange="[21.1.45,21.1.46)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.tnkcore]]
+modId="balm"
+type="required"
+versionRange="[21.0.66,22)"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="tnkcore.compat.mixins.json"
+
+[[mixins]]
+config="tnkcore.wom-lock-on.mixins.json"
+requiredMods=["wom","epicfight"]
+
+[[mixins]]
+config="tnkcore.spiral-abyss.mixins.json"
+requiredMods=["spiral_abyss"]
+
+[[mixins]]
+config="tnkcore.wom-berserk.mixins.json"
+requiredMods=["wom","epicfight"]
+
+[[mixins]]
+config="tnkcore.epicfight.mixins.json"
+requiredMods=["epicfight"]
+
+[[mixins]]
+config="tnkcore.strider-spawn.mixins.json"
+
+[[mixins]]
+config="tnkcore.abyss-reconnect.mixins.json"
+requiredMods=["spiral_abyss"]
+
+[[dependencies.tnkcore]]
+modId="integrated_twilight_forest"
+type="required"
+versionRange="[0.2.8]"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="tnkcore.ars-mob-jar.mixins.json"
+requiredMods=["ars_nouveau","epicfight"]
+
+[[mixins]]
+config="tnkcore.abyss-shield.mixins.json"
+requiredMods=["spiral_abyss"]
+
+[[mixins]]
+config="tnkcore.spell-balance.mixins.json"
+
+[[mixins]]
+config="tnkcore.spell-balance.cataclysm.mixins.json"
+requiredMods=["cataclysm"]
+
+[[mixins]]
+config="tnkcore.spell-balance.legendary.mixins.json"
+requiredMods=["legendary_monsters"]

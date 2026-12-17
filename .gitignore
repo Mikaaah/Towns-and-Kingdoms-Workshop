@@ -3,3 +3,7 @@ build/
 run/
 .idea/
 *.iml
+/libraries
+/mixinextras.jar
+/out/
+/tests/*/tnkcombatprobe.jar

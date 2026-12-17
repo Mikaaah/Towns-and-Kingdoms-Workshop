@@ -1,3 +1,11 @@
+# Workshop 1.1.15 validation
+
+Dedicated NeoForge 21.1.267 servers completed 727 fixed-input observations and 24 Magic Missile shots per build. The integrated patch reproduced the standalone spell results. Repeating the fixed-input suite with both JARs loaded confirmed that damage did not stack. The [test notes](tests/README.md) describe the reduced mod list, skipped world-generation content and measurements.
+
+A clean build using the original 1.1.14 JAR, Java 21 and the mapped NeoForge server libraries reproduced the [release checksum](release/1.1.15/SHA256SUMS). All original archive entries except the updated NeoForge metadata matched the base. Full-pack multiplayer testing and client rendering remain unverified.
+
+## Earlier validation records
+
 # Validation — Workshop 0.6.1
 
 Client renderer changes only: projection quads use entityTranslucent rather than entityTranslucentEmissive. Full-bright packed light remains unchanged. CI compiles the client code and runs existing GameTests; the reported water/chest rendering interaction needs verification in the user's graphical client, including shader and Fabulous configurations if used.

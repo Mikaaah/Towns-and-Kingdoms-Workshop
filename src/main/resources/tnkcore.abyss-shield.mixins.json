@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "nl.townsandkingdoms.core.compat.abyssshield.mixin",
+  "plugin": "nl.townsandkingdoms.core.compat.abyssshield.AbyssShieldMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["AbyssShieldMixin"]
+}

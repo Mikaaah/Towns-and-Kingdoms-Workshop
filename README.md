@@ -10,7 +10,7 @@
 
 ## Choose your guide
 
-The public Java source on this branch is **0.6.1**. **TNK3 Beta 1.0 bundles Workshop 0.11.10**, which also includes the Trading Hub and optional Ponder compatibility. Use the pack's [Workshop guide](https://mikaaah.github.io/TownsAndKingdoms/workshop/) and [Trading Hub guide](https://mikaaah.github.io/TownsAndKingdoms/trading-hub/) for that edition.
+**[Workshop 1.1.15](release/1.1.15/)** includes the TNK3 spell balance fix and all changes from 1.1.14. See the [build and installation guide](release/1.1.15/README.md) for the JAR, settings and build instructions. The current build applies a Java patch to the verified 1.1.14 binary. The earlier complete 0.6.1 source project is preserved in [legacy](legacy/0.6.1/).
 
 ## Make your next build feel like home
 
@@ -29,7 +29,7 @@ Parchment panels, timber frames and amethyst controls connect the projector, bru
 
 ## Get started
 
-Install matching Workshop versions on **client and server** with **Minecraft 1.21.1, NeoForge 21.1.219+ within 21.1.x, and Java 21**. The source on this branch is **0.6.1**. FTB Quests is optional and enables the projector’s quest display.
+Use **Minecraft 1.21.1, NeoForge 21.1.267 and Java 21** with the TNK3 dependencies. Install matching Workshop versions on the client and server. Remove the standalone TNK Spell Balance JAR when upgrading. FTB Quests enables the projector’s quest display.
 
 1. Pick a building tool from the Workshop creative tab or check its recipe in your pack.
 2. Right-click to open a satchel, configure a projector, or begin a measurement.

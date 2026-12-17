@@ -1,3 +1,17 @@
+# 1.1.15
+
+- Restore part of the damage armor would block from player spells, with additional recovery on bosses and in the Spiral Abyss.
+- Raise per-hit limits for powerful spells on Cataclysm and Legendary Monsters bosses. The increase respects the spell input and an adjustable maximum-health limit.
+- Keep existing shields, phases, Abyss progression, PvP and non-spell damage rules. The standalone spell patch is no longer needed.
+
+See the [installation and tuning guide](release/1.1.15/README.md) and [test results](tests/README.md).
+
+# 1.1.14
+
+- [Count fully blocked hits for the Spiral Abyss shield objective.](release/1.1.14/CHANGELOG.html)
+
+Earlier TNK3 notes and binaries are in [release](release/).
+
 # 0.6.1
 
 - Render hologram panels/images with the standard depth-writing translucent layer instead of the color-only emissive layer, preventing later water/chest passes from overwriting projection surfaces.

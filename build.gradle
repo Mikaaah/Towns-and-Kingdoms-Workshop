@@ -2,11 +2,18 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.148'
 }
-version = '0.6.1'
+version = '1.1.15'
 group = 'nl.townsandkingdoms.core'
 base { archivesName = 'towns-and-kingdoms-workshop-1.21.1-neoforge' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-java { withSourcesJar() }
+// The last complete source snapshot is used only for the existing GameTest runs.
+// None of its compiled output belongs in the current Workshop release.
+sourceSets {
+    main {
+        java.setSrcDirs(['legacy/0.6.1/src/main/java'])
+        resources.setSrcDirs(['legacy/0.6.1/src/main/resources'])
+    }
+}
 repositories {
     mavenCentral()
     maven {
@@ -16,11 +23,12 @@ repositories {
     }
 }
 dependencies {
-    implementation 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.3'
+    compileOnly 'io.github.llamalad7:mixinextras-neoforge:0.5.5'
+    implementation 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6'
 }
 
 neoForge {
-    version = '21.1.219'
+    version = '21.1.267'
     runs {
         client { client() }
         server { server(); programArgument '--nogui' }
@@ -34,3 +42,36 @@ tasks.named('jar') { exclude 'nl/townsandkingdoms/core/test/**'; exclude 'data/t
 
 
 
+
+// The published 1.1.14 JAR already contains the earlier compatibility patches.
+tasks.named('jar', Jar) {
+    archiveVersion = '0.6.1'
+    destinationDirectory = layout.buildDirectory.dir('legacy')
+}
+def patchClasses = tasks.register('compileWorkshopPatch', JavaCompile) {
+    source = fileTree('src/main/java/nl/townsandkingdoms/core/compat/spellbalance') {
+        include '**/*.java'
+    }
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('workshop-patch')
+    options.compilerArgs.add('-proc:none')
+    options.debugOptions.debugLevel = 'source,lines'
+}
+def baseJar = file('release/1.1.14/towns-and-kingdoms-workshop-1.1.14-neoforge-1.21.1.jar')
+def currentJar = layout.buildDirectory.file("libs/towns-and-kingdoms-workshop-${version}-neoforge-1.21.1.jar")
+def packageWorkshop = tasks.register('assembleWorkshop', Exec) {
+    dependsOn patchClasses
+    inputs.file(baseJar)
+    inputs.file('assemble.py')
+    inputs.dir('src/main/resources')
+    inputs.dir(patchClasses.flatMap { it.destinationDirectory })
+    outputs.file(currentJar)
+    doFirst {
+        def target = currentJar.get().asFile
+        target.parentFile.mkdirs()
+        if (target.exists()) target.delete()
+        commandLine 'python3', '-B', 'assemble.py', baseJar.absolutePath,
+            patchClasses.get().destinationDirectory.get().asFile.absolutePath, target.absolutePath
+    }
+}
+tasks.named('assemble') { dependsOn packageWorkshop }

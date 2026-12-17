@@ -1,0 +1,7 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "nl.townsandkingdoms.core.compat.epicfight.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["OpenMatrix4fMixin"]
+}
