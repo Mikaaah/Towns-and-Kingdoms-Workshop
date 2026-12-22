@@ -1,0 +1,12 @@
+<div style="font-family:Segoe UI,Tahoma,Verdana,Arial,sans-serif;font-size:16px;line-height:1.65">
+  <h2 style="color:#b18aff">Workshop 1.1.20 &mdash; Create Nuclear radiation fix</h2>
+  <p>Minecraft 1.21.1 &middot; NeoForge 21.1.267 or newer in 21.1 &middot; Java 21</p>
+  <p>Fixed a loop that kept areas radioactive after the terrain had been restored. Entities exposed only through contact can no longer keep reinfecting one another.</p>
+  <ul>
+    <li>The Biome Irradiation Extractor now clears stored exposure from loaded players and mobs in its configured area, including Target Dummies, Identifiers, Starbuncles and Bookwyrms.</li>
+    <li>If you already restored the biome, use the extractor again with the affected entities loaded. Cleaning the group counts as one restoration. A clean area costs nothing.</li>
+    <li>Clearing Create Nuclear radiation with <code>/effect clear</code> now removes the stored exposure from the selected entities as well.</li>
+    <li>Radioactive items, contaminated biomes and pipe leaks can still cause new exposure.</li>
+  </ul>
+  <p>Replace the previous Workshop JAR on both client and server. No world reset or configuration change is needed. Create Nuclear remains optional.</p>
+</div>
