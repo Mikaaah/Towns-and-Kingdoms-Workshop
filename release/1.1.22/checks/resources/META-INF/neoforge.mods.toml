@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="smoketest"
+version="1.0.0"
+displayName="TNK Internal Smoke Test"
+[[dependencies.smoketest]]
+modId="tnkcore"
+type="required"
+ordering="AFTER"
+side="BOTH"
+versionRange="[1.1.22]"
